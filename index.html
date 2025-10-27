@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+                </svg>
+                <span>Task Manager Pro</span>
+            </div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <div class="navbar-menu" id="navbarMenu">
+                <a href="#" class="nav-link active" data-view="dashboard">Dashboard</a>
+                <a href="#" class="nav-link" data-view="tasks">All Tasks</a>
+                <a href="#" class="nav-link" data-view="kanban">Kanban</a>
+                <a href="#" class="nav-link" data-view="calendar">Calendar</a>
+                <a href="#" class="nav-link" data-view="matrix">Priority Matrix</a>
+                <a href="#" class="nav-link" data-view="analytics">Analytics</a>
+                <a href="#" class="nav-link" data-view="templates">Templates</a>
+                <a href="#" class="nav-link" data-view="settings">Settings</a>
+                <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard View -->
+        <div id="dashboardView" class="view active">
+            <div class="view-header">
+                <h1>Dashboard</h1>
+                <button class="btn btn--primary" onclick="app.showView('add-task')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Add Task
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: var(--color-bg-1);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Total Tasks</div>
+                        <div class="stat-value" id="totalTasks">0</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: var(--color-bg-3);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Completed</div>
+                        <div class="stat-value" id="completedTasks">0</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: var(--color-bg-2);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Pending</div>
+                        <div class="stat-value" id="pendingTasks">0</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: var(--color-bg-8);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Today's Tasks</div>
+                        <div class="stat-value" id="todayTasks">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="progress-section">
+                    <div class="section-header">
+                        <h2>Task Progress</h2>
+                    </div>
+                    <div class="progress-card">
+                        <div class="progress-info">
+                            <span id="progressText">0% Complete</span>
+                            <span id="progressCount">0 of 0 tasks</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="upcoming-section">
+                    <div class="section-header">
+                        <h2>Today's Tasks</h2>
+                        <button class="btn btn--secondary btn--sm" onclick="app.showView('tasks')">
+                            View All
+                        </button>
+                    </div>
+                    <div id="todayTasksList" class="task-list-compact"></div>
+                </div>
+
+                <div class="overdue-section" id="overdueSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>Overdue Tasks</h2>
+                    </div>
+                    <div id="overdueTasksList" class="task-list-compact"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Tasks View -->
+        <div id="tasksView" class="view">
+            <div class="view-header">
+                <h1>All Tasks</h1>
+                <button class="btn btn--primary" onclick="app.showView('add-task')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Add Task
+                </button>
+            </div>
+
+            <div class="controls-section">
+                <div class="search-bar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search tasks..." />
+                </div>
+
+                <div class="filter-controls">
+                    <select id="statusFilter" class="form-control">
+                        <option value="all">All Status</option>
+                        <option value="To Do">To Do</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <select id="priorityFilter" class="form-control">
+                        <option value="all">All Priority</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+
+                    <select id="dateFilter" class="form-control">
+                        <option value="all">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+
+                    <select id="sortBy" class="form-control">
+                        <option value="dueDate-asc">Due Date (Earliest)</option>
+                        <option value="dueDate-desc">Due Date (Latest)</option>
+                        <option value="priority-desc">Priority (High to Low)</option>
+                        <option value="priority-asc">Priority (Low to High)</option>
+                        <option value="title-asc">Title (A-Z)</option>
+                        <option value="title-desc">Title (Z-A)</option>
+                        <option value="created-desc">Recently Created</option>
+                    </select>
+
+                    <button class="btn btn--outline btn--sm" onclick="app.clearCompletedTasks()" title="Clear completed tasks">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+                        </svg>
+                        Clear Completed
+                    </button>
+                </div>
+            </div>
+
+            <div id="tasksList" class="tasks-container"></div>
+        </div>
+
+        <!-- Add/Edit Task View -->
+        <div id="addTaskView" class="view">
+            <div class="view-header">
+                <h1 id="formTitle">Add New Task</h1>
+            </div>
+
+            <div class="form-container">
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label class="form-label" for="taskTitle">Task Title *</label>
+                        <input type="text" id="taskTitle" class="form-control" required placeholder="Enter task title" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="taskDescription">Description</label>
+                        <textarea id="taskDescription" class="form-control" rows="4" placeholder="Enter task description"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="taskPriority">Priority *</label>
+                            <select id="taskPriority" class="form-control" required>
+                                <option value="High">High</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="taskStatus">Status *</label>
+                            <select id="taskStatus" class="form-control" required>
+                                <option value="To Do" selected>To Do</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="taskDueDate">Due Date *</label>
+                            <input type="date" id="taskDueDate" class="form-control" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="taskDueTime">Due Time *</label>
+                            <input type="time" id="taskDueTime" class="form-control" required />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="taskCategory">Category</label>
+                        <input type="text" id="taskCategory" class="form-control" placeholder="e.g., Work, Personal, Health" list="categoryList" />
+                        <datalist id="categoryList"></datalist>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Labels/Tags</label>
+                        <div id="labelsContainer" class="labels-input-container">
+                            <input type="text" id="labelInput" class="form-control" placeholder="Add a label and press Enter" />
+                            <div id="selectedLabels" class="selected-labels"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Subtasks</label>
+                        <div id="subtasksContainer">
+                            <div id="subtasksList" class="subtasks-list"></div>
+                            <button type="button" class="btn btn--outline btn--sm" onclick="app.addSubtask()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                Add Subtask
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <input type="checkbox" id="recurringEnabled" onchange="app.toggleRecurring()" />
+                            Recurring Task
+                        </label>
+                        <div id="recurringOptions" style="display: none; margin-top: 12px;">
+                            <select id="recurringFrequency" class="form-control">
+                                <option value="Daily">Daily</option>
+                                <option value="Weekly">Weekly</option>
+                                <option value="Monthly">Monthly</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="assignedTo">Assign To</label>
+                        <select id="assignedTo" class="form-control">
+                            <option value="You">You</option>
+                            <option value="John Doe">John Doe</option>
+                            <option value="Jane Smith">Jane Smith</option>
+                            <option value="Team">Team</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn--outline" onclick="app.cancelTaskForm()">Cancel</button>
+                        <button type="submit" class="btn btn--primary" id="saveTaskBtn">Save Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Kanban Board View -->
+        <div id="kanbanView" class="view">
+            <div class="view-header">
+                <h1>Kanban Board</h1>
+                <button class="btn btn--primary" onclick="app.showView('add-task')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Add Task
+                </button>
+            </div>
+            <div class="kanban-board" id="kanbanBoard"></div>
+        </div>
+
+        <!-- Calendar View -->
+        <div id="calendarView" class="view">
+            <div class="view-header">
+                <h1>Calendar</h1>
+                <div class="calendar-controls">
+                    <button class="btn btn--outline btn--sm" onclick="app.previousMonth()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <span id="calendarMonth" class="calendar-month-label"></span>
+                    <button class="btn btn--outline btn--sm" onclick="app.nextMonth()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="calendar" class="calendar-grid"></div>
+        </div>
+
+        <!-- Priority Matrix View -->
+        <div id="matrixView" class="view">
+            <div class="view-header">
+                <h1>Eisenhower Priority Matrix</h1>
+            </div>
+            <div class="priority-matrix" id="priorityMatrix"></div>
+        </div>
+
+        <!-- Analytics View -->
+        <div id="analyticsView" class="view">
+            <div class="view-header">
+                <h1>Analytics &amp; Insights</h1>
+            </div>
+            <div id="analyticsContent" class="analytics-content"></div>
+        </div>
+
+        <!-- Templates View -->
+        <div id="templatesView" class="view">
+            <div class="view-header">
+                <h1>Task Templates</h1>
+                <button class="btn btn--primary" onclick="app.createTemplateFromScratch()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Create Template
+                </button>
+            </div>
+            <div id="templatesContainer" class="templates-grid"></div>
+        </div>
+
+        <!-- Settings View -->
+        <div id="settingsView" class="view">
+            <div class="view-header">
+                <h1>Settings</h1>
+            </div>
+            <div class="settings-container">
+                <div class="settings-section">
+                    <h3>Appearance</h3>
+                    <div class="setting-item">
+                        <label>Theme</label>
+                        <button class="btn btn--outline btn--sm" onclick="app.toggleTheme()">Toggle Theme</button>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Keyboard Shortcuts</h3>
+                    <div id="shortcutsList" class="shortcuts-list"></div>
+                </div>
+                <div class="settings-section">
+                    <h3>Data Management</h3>
+                    <div class="setting-item">
+                        <button class="btn btn--primary" onclick="app.exportTasks()">Export Tasks (JSON)</button>
+                        <button class="btn btn--outline" onclick="app.importTasks()">Import Tasks</button>
+                        <button class="btn btn--danger" onclick="app.clearAllData()">Clear All Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Focus Mode View -->
+        <div id="focusView" class="view focus-mode-view">
+            <div class="focus-mode-content" id="focusModeContent"></div>
+        </div>
+    </main>
+
+    <!-- Confirmation Dialog -->
+    <div id="confirmDialog" class="modal">
+        <div class="modal-content">
+            <h3 id="confirmTitle">Confirm Action</h3>
+            <p id="confirmMessage">Are you sure you want to proceed?</p>
+            <div class="modal-actions">
+                <button class="btn btn--outline" onclick="app.hideConfirmDialog()">Cancel</button>
+                <button class="btn btn--primary" id="confirmButton">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Detail Modal -->
+    <div id="taskDetailModal" class="modal">
+        <div class="modal-content modal-large" id="taskDetailContent"></div>
+    </div>
+
+    <!-- Import Dialog -->
+    <div id="importDialog" class="modal">
+        <div class="modal-content">
+            <h3>Import Tasks</h3>
+            <p>Paste your JSON data below:</p>
+            <textarea id="importData" class="form-control" rows="10" placeholder="Paste JSON here..."></textarea>
+            <div class="modal-actions">
+                <button class="btn btn--outline" onclick="app.hideImportDialog()">Cancel</button>
+                <button class="btn btn--primary" onclick="app.processImport()">Import</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <input type="file" id="importFileInput" style="display: none;" accept=".json" onchange="app.handleFileImport(event)" />
+</body>
+</html>
